@@ -1,9 +1,9 @@
-name: 每周同步幻影上游源码
+name: 每日同步幻影上游源码
 
-# 每周一 03:00 UTC（北京时间 11:00）自动运行；也可在 Actions 页手动触发
+# 每天 03:00 UTC（北京时间 11:00）自动运行；也可在 Actions 页手动触发
 on:
   schedule:
-    - cron: '0 3 * * 1'
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -42,7 +42,7 @@ jobs:
             echo "✅ 上游无更新，本次无需提交"
           else
             UPSTREAM_SHA=$(curl -s https://api.github.com/repos/Team-intN18-SoybeanSeclab/Phantom/commits/master | grep -m1 '"sha"' | cut -d'"' -f4 | cut -c1-7)
-            git commit -m "chore: 每周自动同步幻影上游源码 ${UPSTREAM_SHA}"
+            git commit -m "chore: 每日自动同步幻影上游源码 ${UPSTREAM_SHA}"
             git push
             echo "✅ 已同步上游变更并提交"
           fi
