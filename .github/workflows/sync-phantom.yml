@@ -1,0 +1,48 @@
+name: 每周同步幻影上游源码
+
+# 每周一 03:00 UTC（北京时间 11:00）自动运行；也可在 Actions 页手动触发
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取 SecHub 仓库
+        uses: actions/checkout@v4
+
+      - name: 克隆上游 Phantom 源码
+        run: |
+          git clone --depth 1 https://github.com/Team-intN18-SoybeanSeclab/Phantom.git /tmp/phantom-upstream
+          rm -rf /tmp/phantom-upstream/.git
+
+      - name: 校验上游文件完整性
+        run: |
+          test -f /tmp/phantom-upstream/manifest.json || { echo "::error::上游缺少 manifest.json，终止同步"; exit 1; }
+          test -f /tmp/phantom-upstream/LICENSE || { echo "::error::上游缺少 LICENSE，终止同步"; exit 1; }
+          echo "上游源码完整：$(find /tmp/phantom-upstream -type f | wc -l) 个文件"
+
+      - name: 替换 Phantom 目录（保留根目录署名文件）
+        run: |
+          rm -rf Phantom
+          cp -r /tmp/phantom-upstream Phantom
+          echo "已替换 Phantom/，根目录 README.md 与 LICENSE 保持不变"
+
+      - name: 有变更才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "✅ 上游无更新，本次无需提交"
+          else
+            UPSTREAM_SHA=$(curl -s https://api.github.com/repos/Team-intN18-SoybeanSeclab/Phantom/commits/master | grep -m1 '"sha"' | cut -d'"' -f4 | cut -c1-7)
+            git commit -m "chore: 每周自动同步幻影上游源码 ${UPSTREAM_SHA}"
+            git push
+            echo "✅ 已同步上游变更并提交"
+          fi
