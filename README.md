@@ -1,47 +1,72 @@
 # SecHub · 网络安全工具集
 
-本仓库用于汇总网络安全学习与 SRC（安全应急响应中心）漏洞挖掘过程中常用的工具与资料。
+汇总网络安全学习、SRC（安全应急响应中心）漏洞挖掘与日常安全分析中常用的工具、脚本与资料。
+每个工具均标注**用途、来源与许可证**，方便查阅与合规使用。
 
-## 当前收录
+> 📌 本仓库为**工具收录集**，工具以子目录分类存放。版权与署名信息随各工具单独标注，不因收录而改变原作者权利。
 
-### 幻影（Phantom）— SRC 页面信息收集浏览器扩展
+---
+
+## 工具总表
+
+| 工具 | 类型 | 用途 | 许可证 | 目录 |
+|---|---|---|---|---|
+| 幻影（Phantom） | 浏览器扩展 | SRC 页面信息收集：自动提取 API、域名、敏感信息，深度扫描 JS 源码、Vue 路由、SourceMap，批量 API 测试 | Apache-2.0 | [`Phantom/`](Phantom/) |
+
+> 后续新增工具时，在此表追加一行，并在下方「工具详情」补充对应小节即可。
+
+---
+
+## 工具详情
+
+### 1. 幻影（Phantom）— SRC 页面信息收集浏览器扩展
 
 - **版本**：v1.8.3
 - **类型**：Chrome / Edge MV3 浏览器扩展，纯前端，无需编译
-- **功能**：页面内自动提取 API 接口、域名子域、JS/CSS 资源、邮箱/手机号/身份证/IP/JWT/云厂商 AK/SK 等敏感信息，支持深度递归扫描、AST 语法树分析、Vue 路由提取、Webpack/SourceMap 解析、批量 API 测试与结果导出
-- **本地路径**：见 `Phantom/` 目录
+- **用途**：
+  - 页面内自动提取 API 接口、域名/子域、JS/CSS 资源、端口、路径参数
+  - 敏感信息识别：邮箱、手机号、身份证、IP、JWT、AWS/阿里云/腾讯云等云厂商 AK/SK、明文凭证
+  - 深度能力：AST 语法树分析、Vue 路由提取、Webpack/SourceMap 源码还原、批量 API 测试、站点指纹（CMS/框架）
+  - 典型场景：SRC 漏洞挖掘中「页面信息收集」环节，快速定位接口与泄露线索
+- **来源**：[Team-intN18-SoybeanSeclab/Phantom](https://github.com/Team-intN18-SoybeanSeclab/Phantom)
+- **原作者**：Phantom、yihuo、Junzhe(Kosef) Wang（SoybeanSeclab 大豆安全实验室）
+- **许可证**：Apache License 2.0（见 [`Phantom/LICENSE`](Phantom/LICENSE)）
+- **说明**：原样转载，非本仓库原创；完整保留原作者版权声明与许可证，未做实质性修改
 
-> ⚠️ **重要声明：本工具为转载收录，非本仓库原创。**
->
-> - **原始项目**：[Team-intN18-SoybeanSeclab/Phantom](https://github.com/Team-intN18-SoybeanSeclab/Phantom)
-> - **原作者**：Phantom、yihuo、Junzhe(Kosef) Wang（SoybeanSeclab 大豆安全实验室）
-> - **许可证**：Apache License 2.0（见 [`Phantom/LICENSE`](Phantom/LICENSE) 及本仓库 [`LICENSE`](LICENSE)）
-> - **转载目的**：学习、研究与安全工具整理；完整保留原作者版权声明与原始许可证，未做实质性修改
-> - 如原作者或权利方认为本转载不妥，可通过 GitHub Issue 联系，将立即处理
+---
 
 ## 合规使用提醒
 
-1. 幻影仅可用于**授权范围内**的安全测试（SRC 收录资产、自有资产或书面授权目标）
+1. 本仓库收录的工具仅可用于**授权范围内**的安全测试（SRC 收录资产、自有资产或书面授权目标）
 2. 禁止用于未授权渗透、入侵、数据窃取等任何非法用途
-3. 使用前请阅读原始项目的 README 与许可证，遵守目标站点安全策略与所在地法律法规
-4. 使用者需自行承担使用责任
+3. 使用各工具前，请阅读其对应的 README 与许可证，遵守目标站点安全策略及所在地法律法规
+4. 各工具的知识产权归其原作者所有；本仓库仅作收录与整理，不承担因使用工具产生的责任
+5. 若任一工具的权利方认为收录不妥，可通过 GitHub Issue 联系，将立即处理
+
+---
 
 ## 目录结构
 
 ```
 SecHub/
-├── README.md          # 本说明（含署名声明）
-├── LICENSE            # Apache-2.0 许可证副本
-└── Phantom/           # 幻影扩展完整源码（原样转载）
-    ├── manifest.json  # MV3 扩展清单
-    ├── popup.html     # 插件界面
+├── README.md              # 本说明：工具总表、详情与合规声明
+├── LICENSE                # 本仓库自身许可证（见下方说明）
+└── Phantom/               # 幻影扩展（原样转载）
+    ├── manifest.json      # MV3 扩展清单
+    ├── popup.html         # 插件界面
     ├── background.js / content.js
-    ├── src/           # 扫描器核心（AST/Vue/Webpack/ApiTester 等）
-    ├── filters/       # 提取规则
-    ├── icons/         # 图标资源
-    └── LICENSE        # 原始许可证（来自上游仓库）
+    ├── src/               # 扫描器核心（AST / Vue / Webpack / ApiTester 等）
+    ├── filters/           # 提取规则
+    ├── icons/             # 图标资源
+    └── LICENSE            # 幻影原始许可证（Apache-2.0）
 ```
+
+> 新增工具请以工具名建立独立子目录，并在子目录内保留其原始 LICENSE 与版权声明。
 
 ---
 
-*本仓库遵循 Apache-2.0 许可证分发所收录的工具；原始工具的知识产权归其原作者所有。*
+## 许可证说明
+
+根目录 [`LICENSE`](LICENSE) 为收录的第一个工具（幻影）的 Apache-2.0 许可证副本，其版权归幻影原作者所有。
+**各工具的版权与许可证一律以其自身目录内的声明为准**；本仓库后续收录的工具可能采用不同许可证，届时以对应工具目录内的 LICENSE 为准。
+本仓库自身编写的文档与整理内容，随仓库一并提供，可参照 Apache-2.0 使用。
