@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 640px;
+            min-height: 640px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: rgb(30, 30, 30);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            width: 100%;
+            min-height: 650px;
+            border-radius: 10px;
+            padding: 1px;
+            background: rgb(30, 30, 30);
+            position: relative;
+        }
+
+
+
+        @keyframes moveDot {
+            0%, 100% { top: 10%; right: 10%; }
+            25% { top: 10%; right: calc(100% - 35px); }
+            50% { top: calc(100% - 30px); right: calc(100% - 35px); }
+            75% { top: calc(100% - 30px); right: 10%; }
+        }
+
+        .card {
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            min-height: 648px;
+            border-radius: 10px;
+            background: rgb(45, 45, 45);
+            position: relative;
+            color: #fff;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.705);
+            transition: all 0.4s;
+        }
+
+        .card:hover {
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px 8px rgba(0, 0, 0, 0.8);
+            background: rgb(30, 30, 30);
+        }
+
+
+        .card .first-content {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+            transition: all 0.4s;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 200px;
+            left: -30%;
+            top: -30%;
+            background: #ffffff;
+            filter: blur(60px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            transition: all 0.4s;
+        }
+
+        .card:hover::after {
+            opacity: 0.6;
+            width: 280px;
+            height: 220px;
+            filter: blur(70px);
+        }
+
+
+
+
+
+
+
+        .bottoml {
+            bottom: 10%;
+        }
+
+        .leftl {
+            left: 10%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(180deg, #747474 30%, #222424 70%);
+        }
+
+        .rightl {
+            right: 10%;
+            width: 1px;
+            height: 100%;
+        }
+
+
+        .header {
+            text-align: center;
+            padding: 12px 15px 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: bolder;
+            background: linear-gradient(45deg, rgb(30, 30, 30) 4%, #fff, rgb(30, 30, 30));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 3px;
+        }
+
+        .author-info {
+            font-size: 11px;
+            color: #888;
+            opacity: 0.8;
+        }
+
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 0 15px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 6px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: color 0.2s ease, background 0.2s ease;
+            color: #888;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-tab:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        .nav-tab.active::after {
+            width: 90%;
+            left: 5%;
+            background: linear-gradient(90deg, transparent, #00d4aa, transparent);
+        }
+
+
+        .page-content {
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .action-button {
+            position: relative;
+            cursor: pointer;
+            padding: 12px 16px;
+            text-align: center;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(31, 41, 55, 0.3);
+            backdrop-filter: blur(6px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            width: 100%;
+            margin-bottom: 10px;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .action-button:focus {
+            outline: 2px solid white;
+            outline-offset: 4px;
+        }
+
+        .action-button span.text {
+            position: relative;
+            z-index: 20;
+        }
+
+        .action-button .shine {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 42px;
+            background: rgba(255, 255, 255, 0.2);
+            filter: blur(0);
+            transform: skew(-13deg) translateX(-120%);
+            transition: transform 1s ease;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .action-button:hover .shine {
+            transform: skew(-13deg) translateX(120%);
+        }
+        .action-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 20px 25px -5px rgba(107, 114, 128, 0.5);
+        }
+
+        .action-button .border-tl {
+            width: 50%;
+            transition: all 0.3s;
+            border: 2px solid #D4EDF9;
+            border-right: none;
+            border-bottom: none;
+            position: absolute;
+            height: 90%;
+            border-radius: 8px 0 0 0;
+            top: 0;
+            left: 0;
+        }
+
+        .action-button .border-tr {
+            width: 50%;
+            transition: all 0.3s;
+            border: 2px solid #D4EDF9;
+            border-left: none;
+            border-bottom: none;
+            position: absolute;
+            height: 90%;
+            border-radius: 0 8px 0 0;
+            top: 0;
+            right: 0;
+        }
+
+        .action-button:hover .border-tr {
+            height: 90%;
+        }
+
+        .action-button .border-bl {
+            width: 50%;
+            transition: all 0.3s;
+            border: 2px solid #D4EDF9;
+            border-right: none;
+            border-top: none;
+            position: absolute;
+            height: 90%;
+            border-radius: 0 0 0 8px;
+            left: 0;
+            bottom: 0;
+        }
+
+        .action-button:hover .border-bl {
+            height: 90%;
+        }
+
+        .action-button .border-br {
+            width: 50%;
+            transition: all 0.3s;
+            border: 2px solid #D4EDF9;
+            border-left: none;
+            border-top: none;
+            position: absolute;
+            height: 20%;
+            border-radius: 0 0 8px 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .action-button .border-tl,
+        .action-button .border-tr,
+        .action-button .border-bl,
+        .action-button .border-br {
+            display: none !important;
+        }
+
+
+        .scan-button {
+            background: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        .scan-button:hover {
+            background: #2563eb;
+        }
+        .scan-button.scanning {
+            animation: bluepulse 2s infinite;
+        }
+        @keyframes bluepulse {
+            0% { box-shadow: 0 0 5px rgba(59,130,246,0.25); }
+            50% { box-shadow: 0 0 18px rgba(59,130,246,0.45); }
+            100% { box-shadow: 0 0 5px rgba(59,130,246,0.25); }
+        }
+
+
+        .deep-scan-config {
+            background: rgba(40, 40, 40, 0.5);
+            border: 1px solid rgba(90, 90, 90, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .deep-scan-config:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .config-title {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .config-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .config-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .config-option input[type="checkbox"] {
+            accent-color: #3b82f6;
+        }
+
+
+        .config-option small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .config-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .config-controls label {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .config-controls select {
+            padding: 4px 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 12px;
+        }
+
+
+        .progress-container {
+            margin-top: 10px;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+
+        .progress-bar-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(45deg, #00d4aa, #0ea5e9);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+
+        .api-test-section {
+            background: rgba(40, 40, 40, 0.5);
+            border: 1px solid rgba(90, 90, 90, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .api-test-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .test-controls select {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: 1px solid #444;
+            font-size: 12px;
+        }
+
+
+        .results-container {
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .category {
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        .category:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .count-badge {
+            background: linear-gradient(45deg, #60a5fa, #3b82f6);
+            color: #0b1220;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .category-content {
+            max-height: 180px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            font-size: 12px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .category-content.collapsed {
+            display: none;
+        }
+
+        .item {
+            padding: 4px 9px;
+            margin: 2px 0;
+            background: rgba(40, 40, 40, 0.5);
+            border: 1px solid rgba(90, 90, 90, 0.3);
+            border-radius: 4px;
+            word-break: break-all;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            color: #ccc;
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        .item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #3b82f6;
+            color: #fff;
+        }
+
+        .item.copied {
+            background: rgba(59, 130, 246, 0.16);
+            border-color: #3b82f6;
+            color: #fff;
+        }
+
+        .item-more {
+            text-align: center;
+            color: #60a5fa;
+            font-weight: 600;
+            background: rgba(59, 130, 246, 0.08);
+            border-style: dashed;
+        }
+
+        .item-more:hover {
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+        }
+
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #00d4aa;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0, 212, 170, 0.3);
+            border-top: 2px solid #00d4aa;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+
+        .stats {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            font-size: 12px;
+            color: #ccc;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stats:hover {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -webkit-appearance: textfield;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80%;
+            background: #1a1a2e;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal h3 {
+            color: #00d4aa;
+            margin-bottom: 15px;
+        }
+
+
+        .export-modal-content {
+            max-width: 500px;
+        }
+
+        .export-modal-body {
+            padding: 0;
+        }
+
+        .export-modal-body p {
+            margin-bottom: 20px;
+            color: #ccc;
+            text-align: center;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .export-option {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: linear-gradient(45deg, #00d4aa, #0ea5e9);
+        }
+
+        .export-option.export-csv {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+        }
+
+        .export-option small {
+            opacity: 0.9;
+            font-size: 0.8em;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .export-option:hover {
+            transform: translateY(-2px);
+        }
+
+
+        .current-domain {
+            margin-top: 10px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+
+        .headers-controls {
+            margin-bottom: 15px;
+        }
+
+        .header-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: flex-start;
+        }
+
+        .header-input-group input[type="text"] {
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .header-key-input {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .header-value-input {
+            flex: 2;
+            min-width: 200px;
+        }
+
+        .remove-header-btn {
+            padding: 8px 12px;
+            background: rgba(231, 76, 60, 0.3);
+            border: 1px solid rgba(231, 76, 60, 0.5);
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+            min-width: 60px;
+        }
+
+        .remove-header-btn:hover {
+            background: rgba(231, 76, 60, 0.5);
+            border-color: rgba(231, 76, 60, 0.7);
+            transform: translateY(-1px);
+        }
+
+        .headers-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .headers-actions .action-button {
+            flex: 1;
+        }
+
+        #headersContainer {
+            margin-bottom: 15px;
+        }
+
+        .header-input-group input[type="text"]:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 5px rgba(0, 212, 170, 0.3);
+        }
+
+
+        .script-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin: 4px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .script-name {
+            flex: 1;
+            color: #fff;
+            font-size: 12px;
+            margin-right: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 120px;
+        }
+
+
+        .script-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+
+        .inject-btn, .modify-btn, .delete-btn {
+            padding: 4px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 10px;
+            transition: all 0.2s ease;
+            min-width: 36px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+
+        .inject-btn:hover, .modify-btn:hover, .delete-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+
+        .inject-btn:active, .modify-btn:active, .delete-btn:active {
+            transform: translateY(0);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .regex-config {
+            margin-bottom: 15px;
+        }
+
+        .regex-item {
+            margin-bottom: 15px;
+        }
+
+        .regex-item label {
+            display: block;
+            font-size: 12px;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .regex-item textarea {
+            width: 100%;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            resize: vertical;
+            min-height: 40px;
+        }
+
+        .regex-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .regex-actions .action-button {
+            flex: 1;
+        }
+
+
+
+        .cookie-input-group textarea:focus,
+        .regex-item textarea:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 5px rgba(0, 212, 170, 0.3);
+        }
+
+
+        .custom-regex-form .regex-item {
+            margin-bottom: 15px;
+        }
+
+        .custom-regex-form .regex-item label {
+            display: block;
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .custom-regex-form input[type="text"]:focus,
+        .custom-regex-form textarea:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 8px rgba(0, 212, 170, 0.4);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .custom-regex-form input[type="text"]:hover,
+        .custom-regex-form textarea:hover {
+            border-color: #666;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .custom-regex-actions button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        #cancelCustomRegexBtn:hover {
+            background: rgba(231, 76, 60, 0.5) !important;
+            border-color: rgba(231, 76, 60, 0.7) !important;
+        }
+
+
+
+
+        .toggle-buttons-container {
+            text-align: center;
+            margin: -5px 0 10px 0;
+        }
+
+        .toggle-button {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 6px 15px;
+            color: #ccc;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .toggle-button:hover {
+            background: rgba(0, 212, 170, 0.2);
+            border-color: #00d4aa;
+            color: #00d4aa;
+            transform: translateY(-1px);
+        }
+
+        .toggle-icon {
+            font-size: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-button.collapsed .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .scan-buttons-container {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .scan-buttons-container.collapsed {
+            max-height: 0;
+            opacity: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        .results-container {
+            max-height: 440px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .results-container.expanded {
+            max-height: 620px;
+        }
+
+
+        .page-content {
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .settings-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .settings-message.success {
+            background: #00d4aa;
+        }
+
+        .settings-message.error {
+            background: #e74c3c;
+        }
+
+        .settings-message.warning {
+            background: #f39c12;
+        }
+
+
+        .ray, .line { display: none !important; }
+        .results-container .category:nth-of-type(6n+1) .category-title { color: #93c5fd; }
+        .results-container .category:nth-of-type(6n+2) .category-title { color: #a5b4fc; }
+        .results-container .category:nth-of-type(6n+3) .category-title { color: #6ee7b7; }
+        .results-container .category:nth-of-type(6n+4) .category-title { color: #fcd34d; }
+        .results-container .category:nth-of-type(6n+5) .category-title { color: #fca5a5; }
+        .results-container .category:nth-of-type(6n+6) .category-title { color: #fde68a; }
+
+
+        .btn {
+          --color: #00A97F;
+          --color2: #212121;
+          padding: 0.45em 0.9em;
+          background-color: transparent;
+          border-radius: 10px;
+          border: 1.5px solid var(--color);
+          transition: .5s ease;
+          position: relative;
+          overflow: hidden;
+          cursor: pointer;
+          z-index: 1;
+          font-weight: 500;
+          font-size: 12px;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          text-transform: none;
+          color: var(--color);
+          line-height: 1;
+        }
+        .btn::before {
+          content: '';
+          display: block;
+          height: 110%;
+          width: 310%;
+          transform: translate(0, -50%);
+          position: absolute;
+          top: 50%;
+          left: -5%;
+          z-index: -1;
+          transition: .7s;
+          background: -moz-linear-gradient(45deg, var(--color2) 33%, var(--color) 66%);
+          background: -webkit-linear-gradient(45deg, var(--color2) 33%, var(--color) 66%);
+          background: linear-gradient(45deg, var(--color2) 33%, var(--color) 66%);
+        }
+        .btn:hover::before {
+          left: -200%;
+        }
+        .btn:hover {
+          color: var(--color2);
+        }
+        .btn:active {
+          transform: scale(.98);
+          filter: brightness(.9);
+        }
+
+        .script-info {
+            font-size: 11px;
+            color: #888;
+            margin-left: 10px;
+        }
+
+
+
+        .header-input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: #2a2a2a;
+            border-radius: 4px;
+            gap: 8px;
+        }
+
+        .header-input-group input {
+            flex: 1;
+            background: #333;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 3px;
+        }
+
+        .header-input-group input[readonly] {
+            background: #444;
+            cursor: default;
+        }
+
+
+        .header-input-group span {
+            flex: 0 1 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #fff;
+            font-size: 14px;
+        }
+
+
+        .inject-btn, .modify-btn, .delete-btn, .close-hook-btn {
+            padding: 6px 12px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+            min-width: 50px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #4a4a4a;
+        }
+
+        .inject-btn:hover, .modify-btn:hover, .delete-btn:hover {
+            background: #5a5a5a;
+        }
+
+        .close-hook-btn {
+            background: linear-gradient(180deg, #16a34a, #15803d);
+            border-color: #22c55e;
+        }
+        .close-hook-btn:hover {
+            background: linear-gradient(180deg, #22c55e, #16a34a);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #3b82f6, #6366f1);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #60a5fa, #818cf8);
+            background-clip: padding-box;
+        }
+
+        .card {
+            background: linear-gradient(160deg, rgb(48, 48, 52) 0%, rgb(38, 38, 42) 100%);
+        }
+
+        .nav-tabs {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .nav-tab.active {
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.28), rgba(59, 130, 246, 0.12));
+            border-color: rgba(96, 165, 250, 0.45);
+        }
+
+        .category {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.22));
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .category::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #3b82f6, #6366f1);
+            opacity: 0.65;
+        }
+        .category-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 6px;
+        }
+        .category-title {
+            letter-spacing: 0.2px;
+        }
+
+        .count-badge {
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.35);
+            min-width: 18px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .item {
+            line-height: 1.45;
+        }
+        .item:hover {
+            box-shadow: inset 2px 0 0 #3b82f6;
+        }
+
+        .config-title {
+            background: linear-gradient(90deg, #93c5fd, #c4b5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            align-items: start;
+        }
+        .results-container .category {
+            margin-bottom: 0;
+        }
+        .results-container > div:not(.category) {
+            grid-column: 1 / -1;
+        }
+        .site-panel, .update-dialog {
+            color: #eee;
+            background: #292a2d;
+            border: 1px solid #515258;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .site-panel dl { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 13px; }
+        .site-panel dt, .result-source { color: #c6c8cd; }
+        .site-panel dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+        .site-panel details { margin-top: 18px; }
+        .site-panel summary { cursor: pointer; }
+        .site-panel p { margin: 9px 0; line-height: 1.5; font-size: 12px; }
+        .site-panel input { width: 100%; margin: 6px 0; }
+        .site-panel a, .update-dialog a { color: #95c4ff; }
+        .site-panel button, .update-dialog button, .result-source select, .site-panel input {
+            padding: 5px 9px; border: 1px solid #72757a; border-radius: 4px; background: #25262a; color: #fff;
+        }
+        .result-source { display: block; margin: 8px 0; font-size: 12px; }
+        .site-panel label { display: block; font-size: 13px; }
+        .site-panel button, .update-dialog button { cursor: pointer; }
+        .update-dialog { margin: auto; width: min(360px, 90%); max-height: 85vh; overflow: auto; }
+        .update-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+        .update-dialog h2 { font-size: 18px; }
+        .update-dialog p { margin: 12px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+        .update-dialog form { margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="dot"></div>
+        <div class="card">
+            <div class="ray"></div>
+            <div class="line topl"></div>
+            <div class="line bottoml"></div>
+            <div class="line leftl"></div>
+            <div class="line rightl"></div>
+
+
+            <div class="header">
+                <h1>幻影</h1>
+                <div class="author-info">by Phantom&yihuo&Xuan8a1</div>
+                <div id="currentDomain" class="current-domain"></div>
+            </div>
+
+
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-page="scan">扫描</div>
+                <div class="nav-tab" data-page="site">站点信息</div>
+                <div class="nav-tab" data-page="deep">深度扫描</div>
+                <div class="nav-tab" data-page="test">API测试</div>
+                <div class="nav-tab" data-page="js-injection">JS注入</div>
+                <div class="nav-tab" data-page="settings">设置</div>
+                <div class="nav-tab" data-page="about">关于</div>
+            </div>
+
+
+
+            <div class="page-content">
+
+                <div class="page active" id="scan-page">
+                    <div class="scan-buttons-container" id="scanButtonsContainer">
+                        <button id="scanBtn" class="action-button scan-button">
+                            <span class="text">开始扫描</span>
+                            <span class="shine"></span>
+                            <span class="border-tl"></span>
+                            <span class="border-tr"></span>
+                            <span class="border-bl"></span>
+                            <span class="border-br"></span>
+                        </button>
+
+                        <button id="clearBtn" class="action-button">
+                            <span class="text">清空结果</span>
+                            <span class="shine"></span>
+                            <span class="border-tl"></span>
+                            <span class="border-tr"></span>
+                            <span class="border-bl"></span>
+                            <span class="border-br"></span>
+                        </button>
+
+                        <button id="exportBtn" class="action-button">
+                            <span class="text">导出数据</span>
+                            <span class="shine"></span>
+                            <span class="border-tl"></span>
+                            <span class="border-tr"></span>
+                            <span class="border-bl"></span>
+                            <span class="border-br"></span>
+                        </button>
+                    </div>
+
+
+                    <div class="toggle-buttons-container">
+                        <button id="toggleButtonsBtn" class="toggle-button">
+                            <span class="toggle-icon">▲</span>
+                            <span class="toggle-text">收起按钮</span>
+                        </button>
+                    </div>
+
+                    <div id="loading" class="loading" style="display: none;">
+                        正在扫描页面内容...
+                    </div>
+
+                    <label class="result-source">显示结果
+                        <select id="resultSource">
+                            <option value="basic">基础扫描</option>
+                            <option value="deep">深度扫描</option>
+                        </select>
+                    </label>
+                    <div id="results" class="results-container">
+
+                    </div>
+                </div>
+
+
+                <div class="page" id="site-page">
+                    <section class="site-panel" aria-label="当前页面的站点信息">
+                        <dl aria-live="polite">
+                            <dt>当前域名</dt><dd id="siteHost">—</dd>
+                            <dt>框架</dt><dd id="siteFrameworks">—</dd>
+                            <dt>CMS / 生成器</dt><dd id="siteCms">—</dd>
+                            <dt>WordPress 主题</dt><dd id="siteThemes">—</dd>
+                            <dt>页面公示备案号</dt><dd id="siteDeclaredIcp">—</dd>
+                            <dt>站长之家查询</dt><dd id="siteIcpResult">—</dd>
+                        </dl>
+                        <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">工信部备案查询</a></p>
+                        <details>
+                            <summary>自动查询设置</summary>
+                            <p>启用后，打开「站点信息」会将当前域名提交给站长之家，可能使用接口额度。密钥仅保留在本次浏览器会话。</p>
+                            <form id="siteIcpForm">
+                                <label for="siteIcpKey">站长之家备案查询 API Key</label>
+                                <input id="siteIcpKey" type="password" autocomplete="off" required maxlength="256">
+                                <button type="submit">启用自动查询</button>
+                                <button type="button" id="siteIcpDisable">停用并清除密钥</button>
+                                <a href="https://api.chinaz.com/ApiDetails/Domain" target="_blank" rel="noopener noreferrer">接口说明</a>
+                            </form>
+                            <p id="siteIcpSettingStatus" role="status"></p>
+                        </details>
+                    </section>
+                </div>
+
+                <div class="page" id="deep-page">
+                    <button id="deepScanBtn" class="action-button">
+                        <span class="text">深度递归扫描</span>
+                        <span class="shine"></span>
+                        <span class="border-tl"></span>
+                        <span class="border-tr"></span>
+                        <span class="border-bl"></span>
+                        <span class="border-br"></span>
+                    </button>
+
+                    <div id="deepScanConfig" class="deep-scan-config" style="display: none;">
+                        <div class="config-title">深度扫描配置</div>
+                        <div class="config-options">
+                            <label class="config-option">
+                                <input type="checkbox" id="scanJsFiles" checked>
+                                扫描JS文件
+                            </label>
+                            <label class="config-option">
+                                <input type="checkbox" id="scanHtmlFiles" checked>
+                                扫描HTML文件
+                            </label>
+                            <label class="config-option">
+                                <input type="checkbox" id="scanApiFiles" checked>
+                                扫描API接口
+                            </label>
+                        </div>
+                        <div class="config-controls">
+                            <label>最大深度:</label>
+                            <select id="maxDepth">
+                                <option value="1">1层</option>
+                                <option value="2" selected>2层</option>
+                                <option value="3">3层</option>
+                                <option value="4">4层</option>
+                                <option value="5">5层</option>
+                            </select>
+                            <label>并发数:</label>
+                            <select id="concurrency">
+                                <option value="2">2个</option>
+                                <option value="3">3个</option>
+                                <option value="5">5个</option>
+                                <option value="8" selected>8个</option>
+                                <option value="16">16个</option>
+                                <option value="32">32个</option>
+                                <option value="64">64个</option>
+                            </select>
+                            <label>超时:</label>
+                            <select id="timeout">
+                                <option value="3">3秒</option>
+                                <option value="5" selected>5秒</option>
+                                <option value="10">10秒</option>
+                                <option value="15">15秒</option>
+                                <option value="30">30秒</option>
+                            </select>
+                        </div>
+                        <div id="deepScanProgress" class="progress-container" style="display: none;">
+                            <div class="progress-text">扫描进度: <span id="progressText">0/0</span></div>
+                            <div class="progress-bar-container">
+                                <div id="progressBar" class="progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="page" id="js-injection-page">
+
+                    <div class="api-test-section">
+                        <div class="config-title">脚本管理</div>
+
+
+
+                        <div class="headers-controls">
+                            <div id="scriptsContainer">
+
+                                <div class="header-input-group" style="display: none;" id="scriptTemplate">
+                                    <span style="flex: 0 1 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 14px;">脚本名称</span>
+                                    <button class="inject-btn" title="注入">注入</button>
+                                    <button class="modify-btn" title="修改">修改</button>
+                                    <button class="delete-btn" title="删除">删除</button>
+                                </div>
+
+
+                                <div id="noScriptsMessage" style="padding: 20px; text-align: center; color: #888; font-size: 12px;">
+                                    暂无保存的脚本，点击下方"添加脚本"按钮开始创建
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="test-controls" style="margin-top: 15px;">
+                            <button id="addScriptBtn" class="action-button" style="flex: 1;">
+                                <span class="text">添加脚本</span>
+                                <span class="shine"></span>
+                                <span class="border-tl"></span>
+                                <span class="border-tr"></span>
+                                <span class="border-bl"></span>
+                                <span class="border-br"></span>
+                            </button>
+                        </div>
+
+
+                        <input type="file" id="importScriptsFile" accept=".json" style="display: none;">
+                    </div>
+                </div>
+
+
+                <div class="page" id="test-page">
+                    <div class="api-test-section">
+                        <div class="config-title">批量API测试</div>
+                        <div class="test-controls">
+                            <select id="requestMethod">
+                                <option value="GET">GET</option>
+                                <option value="POST">POST</option>
+                            </select>
+                            <select id="categorySelect">
+                                <option value="">选择要测试的分类</option>
+                                <option value="absoluteApis">绝对路径API</option>
+                                <option value="relativeApis">相对路径API</option>
+                                <option value="jsFiles">JS文件</option>
+                                <option value="cssFiles">CSS文件</option>
+                                <option value="images">图片文件</option>
+                                <option value="urls">完整URL</option>
+                                <option value="domains">域名</option>
+                                <option value="paths">路径</option>
+                            </select>
+                        </div>
+                        <div class="test-controls" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                            <label style="display: flex; align-items: center;">Base API路径:</label>
+                            <textarea id="baseApiPath" placeholder="输入Base API路径，每行一个路径&#10;例如：&#10;prod-api/v1/common&#10;prod-api/v1/base&#10;prod-api/v1/sys" style="width: 100%; padding: 10px; border-radius: 6px; background: rgba(0, 0, 0, 0.5); color: #fff; border: 1px solid #444; font-size: 12px; min-height: 80px; max-height: 120px; resize: vertical; font-family: monospace; line-height: 1.4;"></textarea>
+                        </div>
+                        <div class="test-controls">
+                            <label style="display: flex; align-items: center;">并发数:</label>
+                            <input type="number" id="apiConcurrency" value="8" min="1" max="100" style="flex: 1; padding: 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.5); color: #fff; border: 1px solid #444; font-size: 12px; -moz-appearance: textfield; appearance: textfield;">
+                            <label style="display: flex; align-items: center;">超时:</label>
+                            <input type="number" id="apiTimeout" value="5" min="1" max="300" style="flex: 1; padding: 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.5); color: #fff; border: 1px solid #444; font-size: 12px; -moz-appearance: textfield; appearance: textfield;">
+                            <span style="font-size: 12px; color: #ccc; display: flex; align-items: center;">秒</span>
+                        </div>
+                        <div class="test-controls" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                            <label style="display: flex; align-items: center;">自定义域名/IP:</label>
+                            <textarea id="customDomains" placeholder="输入自定义域名或IP地址，每行一个&#10;例如：&#10;192.168.1.100:8080&#10;192.168.1.1&#10;test.domain.com" style="width: 100%; padding: 10px; border-radius: 6px; background: rgba(0, 0, 0, 0.5); color: #fff; border: 1px solid #444; font-size: 12px; min-height: 80px; max-height: 120px; resize: vertical; font-family: monospace; line-height: 1.4;"></textarea>
+                        </div>
+
+                        <div class="test-controls" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <label style="display: flex; align-items: center;">自定义API路径:</label>
+                                <button id="addCustomApiBtn" class="action-button" style="padding: 6px 12px; font-size: 12px; min-width: 50px; height: fit-content; width: auto; margin: 0;">
+                                    <span class="text">添加</span>
+                                </button>
+                            </div>
+                            <textarea id="customApiPaths" placeholder="输入自定义API路径，每行一个路径" style="width: 100%; padding: 10px; border-radius: 6px; background: rgba(0, 0, 0, 0.5); color: #fff; border: 1px solid #444; font-size: 12px; min-height: 60px; max-height: 120px; resize: vertical; font-family: monospace; line-height: 1.4;"></textarea>
+                        </div>
+                        <button id="batchRequestBtn" class="action-button">
+                            <span class="text">批量请求测试</span>
+                            <span class="shine"></span>
+                            <span class="border-tl"></span>
+                            <span class="border-tr"></span>
+                            <span class="border-bl"></span>
+                            <span class="border-br"></span>
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="page" id="settings-page">
+
+                    <div class="api-test-section">
+                        <div class="config-title"> 域名扫描设置</div>
+                        <div class="config-options" style="flex-direction: column; gap: 12px; align-items: flex-start;">
+                            <label class="config-option" style="width: 100%; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span> 允许扫描子域名</span>
+                                    <small>(如：api.example.com, cdn.example.com)</small>
+                                </span>
+                                <input type="checkbox" id="allowSubdomains" style="margin-left: auto;">
+                            </label>
+                            <label class="config-option" style="width: 100%; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span> 允许扫描所有域名</span>
+                                    <small>(包括完全不同的域名)</small>
+                                </span>
+                                <input type="checkbox" id="allowAllDomains" style="margin-left: auto;">
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <div class="api-test-section">
+                        <div class="config-title">第三方库屏蔽</div>
+                        <div class="config-options" style="flex-direction: column; gap: 12px; align-items: flex-start;">
+                            <label class="config-option" style="width: 100%; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span>屏蔽第三方 JS 库</span>
+                                    <small>(jQuery/Vue/React 等不抓取不解析)</small>
+                                </span>
+                                <input type="checkbox" id="skipVendorJs" checked style="margin-left: auto;">
+                            </label>
+                            <div class="config-option" style="width: 100%; flex-direction: column; align-items: flex-start; gap: 6px;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span>自定义屏蔽规则</span>
+                                    <small>(每行一条，正则或文件名片段)</small>
+                                </span>
+                                <textarea id="customVendorPatterns" placeholder="如 sentry 或 ^common[.-]" style="width: 100%; min-height: 70px; padding: 8px; background: rgba(0,0,0,0.5); border: 1px solid #444; border-radius: 4px; color: #fff; font-size: 12px; resize: vertical;"></textarea>
+                            </div>
+                        </div>
+                        <div class="headers-actions" style="margin-top: 10px;">
+                            <button id="saveVendorJsSettingsBtn" class="action-button">
+                                <span class="text">保存屏蔽设置</span>
+                                <span class="shine"></span>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="api-test-section">
+                        <div class="config-title">Vue 检测设置</div>
+                        <div class="config-options" style="flex-direction: column; gap: 12px; align-items: flex-start;">
+                            <label class="config-option" style="width: 100%; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span>启用 Vue 检测</span>
+                                    <small>(自动检测 Vue 框架和路由)</small>
+                                </span>
+                                <input type="checkbox" id="vueDetectionEnabled" checked style="margin-left: auto;">
+                            </label>
+                            <label class="config-option" style="width: 100%; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span>清除路由守卫</span>
+                                    <small>(绕过 beforeEach 等导航守卫)</small>
+                                </span>
+                                <input type="checkbox" id="vueGuardPatch" checked style="margin-left: auto;">
+                            </label>
+                            <label class="config-option" style="width: 100%; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span>修改鉴权字段</span>
+                                    <small>(将 meta.auth 等字段设为 false)</small>
+                                </span>
+                                <input type="checkbox" id="vueAuthPatch" checked style="margin-left: auto;">
+                            </label>
+                            <div class="config-option" style="width: 100%; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 8px;">
+                                    <span>检测超时</span>
+                                    <small>(毫秒)</small>
+                                </span>
+                                <input type="number" id="vueDetectionTimeout" value="3000" min="1000" max="10000" step="500" style="width: 80px; padding: 4px 8px; background: rgba(0, 0, 0, 0.5); border: 1px solid #444; border-radius: 4px; color: #fff; font-size: 12px;">
+                            </div>
+                        </div>
+                        <div class="headers-actions" style="margin-top: 10px;">
+                            <button id="saveVueSettingsBtn" class="action-button">
+                                <span class="text">保存 Vue 设置</span>
+                                <span class="shine"></span>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="api-test-section">
+                        <div class="config-title">请求头设置</div>
+                        <div class="headers-controls">
+                            <div id="headersContainer">
+
+                            </div>
+                            <div class="headers-actions">
+                                <button id="addHeaderBtn" class="action-button">
+                                    <span class="text">添加请求头</span>
+                                    <span class="shine"></span>
+                                    <span class="border-tl"></span>
+                                    <span class="border-tr"></span>
+                                    <span class="border-bl"></span>
+                                    <span class="border-br"></span>
+                                </button>
+                                <button id="getCookieBtn" class="action-button">
+                                    <span class="text">获取Cookie</span>
+                                    <span class="shine"></span>
+                                    <span class="border-tl"></span>
+                                    <span class="border-tr"></span>
+                                    <span class="border-bl"></span>
+                                    <span class="border-br"></span>
+                                </button>
+                            </div>
+                            <div class="headers-actions">
+                                <button id="saveHeadersBtn" class="action-button">
+                                    <span class="text">保存请求头</span>
+                                    <span class="shine"></span>
+                                    <span class="border-tl"></span>
+                                    <span class="border-tr"></span>
+                                    <span class="border-bl"></span>
+                                    <span class="border-br"></span>
+                                </button>
+                                <button id="clearHeadersBtn" class="action-button">
+                                    <span class="text">清空请求头</span>
+                                    <span class="shine"></span>
+                                    <span class="border-tl"></span>
+                                    <span class="border-tr"></span>
+                                    <span class="border-bl"></span>
+                                    <span class="border-br"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <button id="addCustomRegexBtn" class="action-button">
+                        <span class="text">添加自定义正则</span>
+                        <span class="shine"></span>
+                        <span class="border-tl"></span>
+                        <span class="border-tr"></span>
+                        <span class="border-bl"></span>
+                        <span class="border-br"></span>
+                    </button>
+
+
+                    <div class="api-test-section">
+                        <div class="config-title">正则表达式配置</div>
+                        <div class="regex-config">
+                            <div class="regex-item">
+                                <label>绝对路径API正则:</label>
+                                <textarea id="absoluteApiRegex" rows="2" placeholder="用于匹配绝对路径API的正则表达式，如：/api/user/info"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>相对路径API正则:</label>
+                                <textarea id="relativeApiRegex" rows="2" placeholder="用于匹配相对路径API的正则表达式，如：./api/data.json"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>域名正则:</label>
+                                <textarea id="domainRegex" rows="2" placeholder="用于匹配域名的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>邮箱正则:</label>
+                                <textarea id="emailRegex" rows="2" placeholder="用于匹配邮箱的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>电话正则:</label>
+                                <textarea id="phoneRegex" rows="2" placeholder="用于匹配电话号码的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>敏感信息正则:</label>
+                                <textarea id="sensitiveRegex" rows="2" placeholder="用于匹配敏感信息的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>IP地址正则:</label>
+                                <textarea id="ipRegex" rows="2" placeholder="用于匹配IP地址的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>JWT令牌正则:</label>
+                                <textarea id="jwtRegex" rows="2" placeholder="用于匹配JWT令牌的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>GitHub链接正则:</label>
+                                <textarea id="githubRegex" rows="2" placeholder="用于匹配GitHub链接的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>Vue文件正则:</label>
+                                <textarea id="vueRegex" rows="2" placeholder="用于匹配Vue文件的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>公司名称正则:</label>
+                                <textarea id="companyRegex" rows="2" placeholder="用于匹配公司名称的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>身份证号正则:</label>
+                                <textarea id="idCardRegex" rows="2" placeholder="用于匹配身份证号的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>Bearer Token正则:</label>
+                                <textarea id="bearerTokenRegex" rows="2" placeholder="用于匹配Bearer Token的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>Basic Auth正则:</label>
+                                <textarea id="basicAuthRegex" rows="2" placeholder="用于匹配Basic Auth的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>Authorization Header正则:</label>
+                                <textarea id="authHeaderRegex" rows="2" placeholder="用于匹配Authorization Header的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>微信AppID正则:</label>
+                                <textarea id="wechatAppIdRegex" rows="2" placeholder="用于匹配微信AppID的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>AWS密钥正则:</label>
+                                <textarea id="awsKeyRegex" rows="2" placeholder="用于匹配AWS密钥的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>Google API Key正则:</label>
+                                <textarea id="googleApiKeyRegex" rows="2" placeholder="用于匹配Google API Key的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>GitHub Token正则:</label>
+                                <textarea id="githubTokenRegex" rows="2" placeholder="用于匹配GitHub Token的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>GitLab Token正则:</label>
+                                <textarea id="gitlabTokenRegex" rows="2" placeholder="用于匹配GitLab Token的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>Webhook URLs正则:</label>
+                                <textarea id="webhookUrlsRegex" rows="2" placeholder="用于匹配Webhook URLs的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>加密算法调用正则:</label>
+                                <textarea id="cryptoUsageRegex" rows="2" placeholder="用于检测加密算法调用的正则表达式"></textarea>
+                            </div>
+                            <div class="regex-item">
+                                <label>注释正则:</label>
+                                <textarea id="commentRegex" rows="2" placeholder="用于匹配代码注释的正则表达式"></textarea>
+                            </div>
+                        </div>
+                        <div class="regex-actions">
+                            <button id="saveRegexBtn" class="action-button">
+                                <span class="text">保存配置</span>
+                                <span class="shine"></span>
+                                <span class="border-tl"></span>
+                                <span class="border-tr"></span>
+                                <span class="border-bl"></span>
+                                <span class="border-br"></span>
+                            </button>
+                            <button id="resetRegexBtn" class="action-button">
+                                <span class="text">恢复默认</span>
+                                <span class="shine"></span>
+                                <span class="border-tl"></span>
+                                <span class="border-tr"></span>
+                                <span class="border-bl"></span>
+                                <span class="border-br"></span>
+                            </button>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+                <div class="page" id="about-page">
+                    <div class="api-test-section">
+                        <div class="config-title">工具信息</div>
+                        <div style="color: #ccc; line-height: 1.6; font-size: 13px;">
+                            <p><strong>工具名称:</strong> 幻影</p>
+                            <p><strong>版本:</strong> 1.8.3</p>
+                            <p><strong>作者:</strong> Phantom&yihuo&Xuan8a1</p>
+                            <p><strong>site:</strong> https://www.cn-fnst.top/</p>
+                            <p><strong>site:</strong> https://blog.h-acker.cn/</p>
+                            <p><strong>功能:</strong> 专业的SRC漏洞挖掘辅助工具</p>
+                            <p><strong>开源地址:</strong> https://github.com/Team-intN18-SoybeanSeclab/Phantom</p>
+                            <br>
+                            <p><strong>主要特性:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                <li>自动扫描页面敏感信息</li>
+                                <li>深度递归扫描多层文件</li>
+                                <li>批量API接口测试</li>
+                                <li>智能信息分类展示</li>
+                                <li>jsHook脚本注入</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="stats" id="stats"></div>
+        </div>
+    </div>
+    <div id="requestResultModal" class="modal">
+        <div class="modal-content">
+            <button id="closeModalBtn" class="modal-close">×</button>
+            <h3>批量请求结果</h3>
+            <div id="requestResults"></div>
+            <div style="margin-top: 15px; text-align: right;">
+                <button id="copyAllResultsBtn" class="action-button" style="width: auto; margin: 0;">
+                    <span class="text">复制全部结果</span>
+                    <span class="shine"></span>
+                    <span class="border-tl"></span>
+                    <span class="border-tr"></span>
+                    <span class="border-bl"></span>
+                    <span class="border-br"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="exportModal" class="modal" style="display: none;">
+        <div class="modal-content export-modal-content">
+            <button id="closeExportModal" class="modal-close">×</button>
+            <h3>选择导出格式</h3>
+            <div class="export-modal-body">
+                <p>请选择要导出的文件格式：</p>
+                <div class="export-buttons">
+                    <button class="action-button export-option" id="exportJSON">
+                        <span class="text">
+                            <strong>JSON格式</strong>
+                            <br><small>包含完整测试信息和结果数据</small>
+                        </span>
+                        <span class="shine"></span>
+                        <span class="border-tl"></span>
+                        <span class="border-tr"></span>
+                        <span class="border-bl"></span>
+                        <span class="border-br"></span>
+                    </button>
+                    <button class="action-button export-option export-csv" id="exportCSV">
+                        <span class="text">
+                            <strong>XLS格式</strong>
+                            <br><small>Excel工作簿，按分类分页存放</small>
+                        </span>
+                        <span class="shine"></span>
+                        <span class="border-tl"></span>
+                        <span class="border-tr"></span>
+                        <span class="border-bl"></span>
+                        <span class="border-br"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="customRegexModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <button id="closeCustomRegexModal" class="modal-close">×</button>
+            <h3 style="color: #00d4aa; margin-bottom: 20px; text-align: center;">添加自定义正则配置</h3>
+            <div class="custom-regex-form">
+                <div class="regex-item">
+                    <label>显示名称:</label>
+                    <input type="text" id="customRegexName" placeholder="输入方便用户查看的提取内容名称，如：自定义API" style="width: 100%; padding: 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid #444; border-radius: 6px; color: #fff; font-size: 12px;">
+                </div>
+                <div class="regex-item">
+                    <label>存储键名:</label>
+                    <input type="text" id="customRegexKey" placeholder="输入存储在chrome.storage中的键名，如：customApi" style="width: 100%; padding: 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid #444; border-radius: 6px; color: #fff; font-size: 12px;">
+                </div>
+                <div class="regex-item">
+                    <label>正则表达式:</label>
+                    <textarea id="customRegexPattern" rows="3" placeholder="输入正则表达式内容，如：/api/[a-zA-Z0-9/]+\\.json" style="width: 100%; padding: 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid #444; border-radius: 6px; color: #fff; font-size: 12px; resize: vertical; font-family: monospace;"></textarea>
+                </div>
+                <div class="custom-regex-actions" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button id="confirmCustomRegexBtn" class="action-button" style="flex: 1;">
+                        <span class="text">确认添加</span>
+                        <span class="shine"></span>
+                        <span class="border-tl"></span>
+                        <span class="border-tr"></span>
+                        <span class="border-bl"></span>
+                        <span class="border-br"></span>
+                    </button>
+                    <button id="cancelCustomRegexBtn" class="action-button" style="flex: 1; background: rgba(231, 76, 60, 0.3); border-color: rgba(231, 76, 60, 0.5);">
+                        <span class="text">取消</span>
+                        <span class="shine"></span>
+                        <span class="border-tl"></span>
+                        <span class="border-tr"></span>
+                        <span class="border-bl"></span>
+                        <span class="border-br"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="addScriptModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加新脚本</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="scriptNameInput">脚本名称:</label>
+                    <input type="text" id="scriptNameInput" placeholder="请输入脚本名称..." style="width: 100%; padding: 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.7); color: #fff; border: 1px solid #444; font-size: 12px;">
+                </div>
+                <div class="form-group">
+                    <label for="scriptDescInput">脚本描述 (可选):</label>
+                    <textarea id="scriptDescInput" placeholder="请输入脚本描述..." style="width: 100%; padding: 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.7); color: #fff; border: 1px solid #444; font-size: 12px; min-height: 32px; max-height: 150px; resize: vertical; transition: min-height 0.3s ease;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="scriptCodeInput">JavaScript代码:</label>
+                    <textarea id="scriptCodeInput" placeholder="请输入JavaScript代码...&#10;&#10;示例：&#10;console.log('Hello from script!');&#10;document.title = 'Modified by Phantom';" style="width: 100%; padding: 12px; border-radius: 6px; background: rgba(0, 0, 0, 0.7); color: #fff; border: 1px solid #444; font-size: 12px; min-height: 200px; max-height: 300px; resize: vertical; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; line-height: 1.4; tab-size: 2;"></textarea>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button id="saveScriptBtn" class="action-button" style="flex: 1;">
+                    <span class="text">保存脚本</span>
+                    <span class="shine"></span>
+                    <span class="border-tl"></span>
+                    <span class="border-tr"></span>
+                    <span class="border-bl"></span>
+                    <span class="border-br"></span>
+                </button>
+                <button id="cancelAddScriptBtn" class="action-button" style="flex: 1; background: rgba(231, 76, 60, 0.3); border-color: rgba(231, 76, 60, 0.5);">
+                    <span class="text">取消</span>
+                    <span class="shine"></span>
+                    <span class="border-tl"></span>
+                    <span class="border-tr"></span>
+                    <span class="border-bl"></span>
+                    <span class="border-br"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="scriptDetailModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="scriptDetailTitle">脚本详情</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>脚本名称:</label>
+                    <div id="scriptDetailName" style="padding: 8px; background: rgba(0, 0, 0, 0.3); border-radius: 4px; color: #fff; font-size: 14px; margin-top: 5px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>脚本描述:</label>
+                    <div id="scriptDetailDesc" style="padding: 12px; background: rgba(0, 0, 0, 0.3); border-radius: 4px; color: #fff; font-size: 12px; margin-top: 5px; max-height: 200px; overflow-y: auto; white-space: pre-wrap; line-height: 1.4; user-select: text; cursor: text;"></div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button id="copyDescBtn" class="action-button" style="flex: 1;">
+                    <span class="text">复制描述</span>
+                    <span class="shine"></span>
+                    <span class="border-tl"></span>
+                    <span class="border-tr"></span>
+                    <span class="border-bl"></span>
+                    <span class="border-br"></span>
+                </button>
+                <button id="closeDetailBtn" class="action-button" style="flex: 1; background: rgba(108, 117, 125, 0.3); border-color: rgba(108, 117, 125, 0.5);">
+                    <span class="text">关闭</span>
+                    <span class="shine"></span>
+                    <span class="border-tl"></span>
+                    <span class="border-tr"></span>
+                    <span class="border-bl"></span>
+                    <span class="border-br"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <dialog id="updateDialog" class="update-dialog" aria-labelledby="updateHeading">
+        <h2 id="updateHeading">发现新版本 <span data-version></span></h2>
+        <p data-title></p>
+        <p data-notes></p>
+        <a href="https://github.com/Team-intN18-SoybeanSeclab/Phantom/releases" target="_blank" rel="noopener noreferrer">查看项目发布页</a>
+        <form method="dialog"><button>关闭</button></form>
+    </dialog>
+
+    <script src="src/ui/SiteInfoPanel.js"></script>
+    <script src="src/core/IndexedDBManager.js"></script>
+    <script src="src/scanner/PatternExtractor.js"></script>
+    <script src="src/scanner/ContentExtractor.js"></script>
+    <script src="src/scanner/BasicScanner.js"></script>
+    <script src="src/scanner/DeepScanner.js"></script>
+    <script src="src/ui/DisplayManager.js"></script>
+    <script src="src/api/TestWindow.js"></script>
+    <script src="src/api/ApiTester.js"></script>
+    <script src="src/utils/ExportManager.js"></script>
+    <script src="src/utils/SettingsManager.js"></script>
+    <script src="src/core/jshook.js"></script>
+    <script src="src/core/JSInjector.js"></script>
+
+
+    <script src="libs/acorn.min.js"></script>
+    <script src="src/scanner/ast/parser.js"></script>
+    <script src="src/scanner/ast/utils/hash.js"></script>
+    <script src="src/scanner/ast/utils/context.js"></script>
+    <script src="src/scanner/ast/visitors/ASTVisitor.js"></script>
+    <script src="src/scanner/ast/visitors/CredentialVisitor.js"></script>
+    <script src="src/scanner/ast/visitors/APIEndpointVisitor.js"></script>
+    <script src="src/scanner/ast/visitors/SensitiveFunctionVisitor.js"></script>
+    <script src="src/scanner/ast/visitors/ConfigObjectVisitor.js"></script>
+    <script src="src/scanner/ast/visitors/EncodedStringVisitor.js"></script>
+    <script src="src/scanner/ast/ASTExtractor.js"></script>
+    <script src="src/scanner/ast/utils/ResultMerger.js"></script>
+    <script src="src/scanner/ast/ASTBridge.js"></script>
+    <script src="src/scanner/ast/index.js"></script>
+
+    <script src="src/main.js"></script>
+</body>
+</html>
+
